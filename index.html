@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crèche Simple</title>
+<style>
+body { font-family: Arial, sans-serif; padding: 20px; background: #f0f4f8; }
+h1,h2 { color:#333; }
+input, button { margin:5px 0; padding:8px; width: 100%; max-width:300px; }
+button { background:#4CAF50; color:white; border:none; cursor:pointer; }
+button:hover { background:#45a049; }
+section { background:white; padding:15px; margin-bottom:20px; border-radius:8px; box-shadow:0 0 5px rgba(0,0,0,0.1);}
+.child { padding:5px; border-bottom:1px solid #ddd;}
+</style>
+</head>
+<body>
+
+<h1>Gestion Crèche - Exemple Simple</h1>
+
+<section>
+  <h2>Ajouter un enfant</h2>
+  <input type="text" id="childName" placeholder="Nom de l'enfant">
+  <button onclick="addChild()">Ajouter</button>
+</section>
+
+<section>
+  <h2>Liste des enfants</h2>
+  <div id="childrenList">Aucun enfant pour l’instant</div>
+</section>
+
+<script>
+// Tableau pour stocker les enfants
+let children = [];
+
+// Fonction ajouter un enfant
+function addChild() {
+  const name = document.getElementById('childName').value.trim();
+  if(name === "") { alert("Veuillez entrer un nom"); return; }
+  
+  // Ajouter l’enfant au tableau
+  children.push({name: name, payment: "Non payé", attendance: "Absent"});
+  
+  // Mettre à jour l’affichage
+  renderChildren();
+  
+  // Vider le champ
+  document.getElementById('childName').value = "";
+}
+
+// Fonction afficher enfants
+function renderChildren() {
+  const container = document.getElementById('childrenList');
+  if(children.length === 0) { container.innerHTML = "Aucun enfant pour l’instant"; return; }
+  
+  container.innerHTML = "";
+  children.forEach((child, index) => {
+    const div = document.createElement('div');
+    div.className = "child";
+    div.innerHTML = `
+      <b>${child.name}</b> - Paiement: ${child.payment}, Présence: ${child.attendance}
+      <button onclick="togglePayment(${index})">Changer Paiement</button>
+      <button onclick="toggleAttendance(${index})">Changer Présence</button>
+    `;
+    container.appendChild(div);
+  });
+}
+
+// Fonction changer paiement
+function togglePayment(index) {
+  children[index].payment = (children[index].payment === "Non payé") ? "Payé" : "Non payé";
+  renderChildren();
+}
+
+// Fonction changer présence
+function toggleAttendance(index) {
+  children[index].attendance = (children[index].attendance === "Absent") ? "Présent" : "Absent";
+  renderChildren();
+}
+
+// Initialisation
+renderChildren();
+</script>
+
+</body>
+</html>
